@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moscou: A Mini Aventura da Clarinha</title>
+  <!-- Google Fonts: Playfair Display (Editorial) & Inter (Modern Body) & Reenie Beanie (Handwritten details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Canvas Confetti Library for completion animations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            hand: ['"Reenie Beanie"', 'cursive'],
+          },
+          colors: {
+            imperial: {
+              50: '#fff1f1',
+              100: '#ffe1e1',
+              500: '#9b1c1c', // Imperial Red
+              800: '#6b1111',
+              900: '#4a0808',
+            },
+            ambercozy: {
+              50: '#fefbf3',
+              100: '#fbf3db',
+              500: '#d9a74a', // Warm Gold
+              900: '#784d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium editorial shadows and paper textures */
+    .paper-texture {
+      background-color: #faf6f0;
+      background-image: radial-gradient(#dfd7ca 0.5px, transparent 0.5px), radial-gradient(#dfd7ca 0.5px, #faf6f0 0.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+    .polaroid {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transition: all 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(-2deg) scale(1.03);
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="paper-texture text-stone-800 font-sans min-h-screen selection:bg-imperial-500 selection:text-white">
+
+  <!-- Nav Bar (Elegant Editorial Style) -->
+  <nav class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-stone-200 py-3 px-6 transition-all">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <span class="font-serif italic font-bold text-xl tracking-widest text-imperial-500">VOGUE <span class="font-sans text-xs tracking-normal font-normal text-stone-500">VOYAGE</span></span>
+      <div class="flex space-x-6 text-sm font-semibold tracking-wider uppercase text-stone-600">
+        <a href="#inicio" class="hover:text-imperial-500 transition-colors">Início</a>
+        <a href="#roteiro" class="hover:text-imperial-500 transition-colors">Roteiro</a>
+        <a href="#missoes" class="hover:text-imperial-500 transition-colors">Missões</a>
+        <a href="#historia" class="hover:text-imperial-500 transition-colors">História</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Cover Page) -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Hero Background Image (Saint Basil's Cathedral at dusk) -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1512495039889-52a3b799c9bc?auto=format&fit=crop&w=1920&q=80" 
+           alt="Catedral de São Basílio, Moscou" 
+           class="w-full h-full object-cover filter brightness-75 contrast-110" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"></div>
+    </div>
+
+    <!-- Magazine Cover Elements -->
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto flex flex-col items-center">
+      <div class="border border-white/40 p-12 backdrop-blur-sm rounded-xl bg-black/20 w-full">
+        <p class="text-xs uppercase tracking-widest text-ambercozy-500 font-bold mb-4">Uma Mini Aventura Inesquecível</p>
+        <h1 class="font-serif text-6xl md:text-8xl font-bold tracking-tight mb-4 drop-shadow-lg leading-none">
+          Moscou
+        </h1>
+        <p class="font-hand text-4xl md:text-5xl text-ambercozy-100 italic mb-8 transform -rotate-2">
+          Surpresa especial para a Clarinha
+        </p>
+        <div class="h-px bg-gradient-to-r from-transparent via-white/50 to-transparent w-full my-6"></div>
+        <div class="flex justify-between items-center max-w-md mx-auto text-sm tracking-widest uppercase text-stone-200">
+          <span>Barcelona</span>
+          <i class="fa-solid fa-plane text-ambercozy-500 animate-pulse mx-4"></i>
+          <span>Rússia</span>
+        </div>
+        <p class="text-xs tracking-widest text-stone-300 mt-2">05 a 08 de Outubro</p>
+      </div>
+
+      <!-- Action Button / Scroll Indicator -->
+      <a href="#surpresa" class="mt-12 bg-ambercozy-500 hover:bg-ambercozy-100 text-stone-900 hover:text-ambercozy-900 font-bold px-8 py-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 uppercase tracking-wider text-xs">
+        Abrir Revista <i class="fa-solid fa-book-open ml-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Editorial Section: The Big Surprise -->
+  <section id="surpresa" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <!-- Left: Beautiful Retro Editorial Text -->
+      <div class="md:col-span-7 space-y-6">
+        <span class="text-xs tracking-widest uppercase font-bold text-imperial-500">The Travel Editorial</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
+          Prepare os casacos, a câmera e o seu coração de exploradora.
+        </h2>
+        <p class="text-stone-600 text-lg leading-relaxed">
+          De 5 a 8 de outubro vamos viver uma mini aventura mágica em Moscou. Uma cidade que parece saída de um verdadeiro filme europeu de inverno, cheia de história imperial, luzes misteriosas e o charme acolhedor das noites frias.
+        </p>
+        
+        <!-- Pullquote -->
+        <div class="border-l-4 border-ambercozy-500 pl-6 my-8 italic font-serif text-xl text-stone-700">
+          "Nosso grande objetivo nesta viagem? Nos sentirmos os protagonistas de um lindo filme europeu clássico."
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-4">
+          <div class="flex items-start space-x-3">
+            <span class="text-imperial-500 text-xl"><i class="fa-solid fa-church"></i></span>
+            <div>
+              <h4 class="font-bold text-stone-800 text-sm">Contos de Fada Reais</h4>
+              <p class="text-stone-500 text-xs">Cúpulas coloridas e igrejas mágicas.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-imperial-500 text-xl"><i class="fa-solid fa-mug-hot"></i></span>
+            <div>
+              <h4 class="font-bold text-stone-800 text-sm">Chocolate Quente</h4>
+              <p class="text-stone-500 text-xs">Cafés aconchegantes sob o clima frio.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-imperial-500 text-xl"><i class="fa-solid fa-train-subway"></i></span>
+            <div>
+              <h4 class="font-bold text-stone-800 text-sm">Palácios Subterrâneos</h4>
+              <p class="text-stone-500 text-xs">Metrôs absurdamente cinematográficos.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-imperial-500 text-xl"><i class="fa-solid fa-camera-retro"></i></span>
+            <div>
+              <h4 class="font-bold text-stone-800 text-sm">Estética Memorável</h4>
+              <p class="text-stone-500 text-xs">Muitas fotos dignas de revista de moda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Polaroid collage -->
+      <div class="md:col-span-5 relative flex justify-center py-8">
+        <div class="polaroid bg-white p-4 pb-8 transform -rotate-3 border border-stone-200 max-w-[280px]">
+          <img src="https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&w=600&q=80" 
+               alt="Avenida Moscou" 
+               class="w-full h-48 object-cover grayscale brightness-110 contrast-100 hover:grayscale-0 transition-all duration-500" />
+          <p class="font-hand text-2xl text-center text-stone-700 mt-4">Nossa Próxima Parada</p>
+          <p class="text-[10px] text-stone-400 text-center uppercase tracking-widest mt-1">Moscou, Outubro 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Day-by-Day Roadmap -->
+  <section id="roteiro" class="py-24 bg-stone-900 text-stone-100 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest text-ambercozy-500 font-bold">O Plano Perfeito</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold mt-2">Nosso Mini Roteiro</h2>
+        <div class="h-1 w-24 bg-ambercozy-500 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Day Tabs Navigation -->
+      <div class="flex justify-center space-x-2 md:space-x-4 mb-12 overflow-x-auto pb-2">
+        <button onclick="switchDay(1)" id="tab-1" class="day-tab px-6 py-3 rounded-full font-serif font-bold text-lg border border-white/20 transition-all duration-300 bg-ambercozy-500 text-stone-900 border-transparent shadow-lg shadow-ambercozy-500/20">
+          05 OUT
+        </button>
+        <button onclick="switchDay(2)" id="tab-2" class="day-tab px-6 py-3 rounded-full font-serif font-bold text-lg border border-white/20 transition-all duration-300 hover:border-ambercozy-500 text-stone-300">
+          06 OUT
+        </button>
+        <button onclick="switchDay(3)" id="tab-3" class="day-tab px-6 py-3 rounded-full font-serif font-bold text-lg border border-white/20 transition-all duration-300 hover:border-ambercozy-500 text-stone-300">
+          07 OUT
+        </button>
+        <button onclick="switchDay(4)" id="tab-4" class="day-tab px-6 py-3 rounded-full font-serif font-bold text-lg border border-white/20 transition-all duration-300 hover:border-ambercozy-500 text-stone-300">
+          08 OUT
+        </button>
+      </div>
+
+      <!-- Day Content Containers -->
+      <div class="relative min-h-[450px]">
+        
+        <!-- Day 1 Content -->
+        <div id="day-content-1" class="day-content transition-all duration-500 opacity-100 translate-y-0 relative z-10">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs font-bold tracking-widest text-ambercozy-500 uppercase"><i class="fa-solid fa-plane-departure mr-2"></i> Dia da Decolagem</span>
+              <h3 class="font-serif text-3xl font-bold">Voo saindo de Barcelona + Praça Vermelha à noite</h3>
+              <p class="text-stone-300 leading-relaxed">
+                Nossa jornada começa no ensolarado mediterrâneo de Barcelona e termina sob os céus misteriosos e friozinhos de Moscou. Chegaremos ao entardecer, faremos check-in e iremos direto para a icônica <strong class="text-white">Praça Vermelha</strong> para ver os monumentos brilhando sob a luz da noite. O impacto visual será inesquecível!
+              </p>
+              <div class="flex items-center space-x-3 text-stone-400 bg-white/5 p-4 rounded-lg">
+                <i class="fa-solid fa-snowflake text-ambercozy-500 text-xl"></i>
+                <p class="text-sm">Prepare o casaco mais estiloso para as primeiras fotos noturnas!</p>
+              </div>
+            </div>
+            <div>
+              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 relative group">
+                <img src="https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&w=800&q=80" 
+                     alt="Praça Vermelha à Noite" 
+                     class="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
+                  <p class="text-xs uppercase tracking-widest text-ambercozy-500">Moscou Clássico</p>
+                  <p class="font-serif text-lg font-bold">Praça Vermelha Iluminada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 Content -->
+        <div id="day-content-2" class="day-content transition-all duration-500 opacity-0 translate-y-4 absolute inset-0 pointer-events-none z-0">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs font-bold tracking-widest text-ambercozy-500 uppercase"><i class="fa-solid fa-crown mr-2"></i> Dia de Realeza e Encanto</span>
+              <h3 class="font-serif text-3xl font-bold">O Coração do Império: Kremlin + Catedral de São Basílio</h3>
+              <p class="text-stone-300 leading-relaxed">
+                Um mergulho profundo no complexo fortificado do <strong class="text-white">Kremlin</strong>, onde palácios e catedrais douradas se encontram. Logo depois, vamos caminhar até a famosa <strong class="text-white">Catedral de São Basílio</strong>, cujas cúpulas coloridas parecem feitas de doce e desenhadas por um mestre do conto de fadas.
+              </p>
+              <div class="flex items-center space-x-3 text-stone-400 bg-white/5 p-4 rounded-lg">
+                <i class="fa-solid fa-camera text-ambercozy-500 text-xl"></i>
+                <p class="text-sm">As melhores horas de luz para fotos com as cúpulas coloridas ao fundo!</p>
+              </div>
+            </div>
+            <div>
+              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 relative group">
+                <img src="https://images.unsplash.com/photo-1512495039889-52a3b799c9bc?auto=format&fit=crop&w=800&q=80" 
+                     alt="Kremlin e São Basílio" 
+                     class="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
+                  <p class="text-xs uppercase tracking-widest text-ambercozy-500">Contos de Fada Reais</p>
+                  <p class="font-serif text-lg font-bold">Catedral de São Basílio</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 Content -->
+        <div id="day-content-3" class="day-content transition-all duration-500 opacity-0 translate-y-4 absolute inset-0 pointer-events-none z-0">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs font-bold tracking-widest text-ambercozy-500 uppercase"><i class="fa-solid fa-mug-hot mr-2"></i> Estética e Palácios Subterrâneos</span>
+              <h3 class="font-serif text-3xl font-bold">Tour pelo metrô + Rua Arbat + Cafés de Cinema</h3>
+              <p class="text-stone-300 leading-relaxed">
+                Neste dia, vamos descobrir por que as estações de metrô de Moscou são chamadas de "Palácios do Povo". Lustres de cristal, mosaicos históricos e mármore de luxo. Na superfície, passearemos pela artística e histórica <strong class="text-white">Rua Arbat</strong>, terminando o dia saboreando um chocolate quente encorpado em um charmoso café local.
+              </p>
+              <div class="flex items-center space-x-3 text-stone-400 bg-white/5 p-4 rounded-lg">
+                <i class="fa-solid fa-map-location-dot text-ambercozy-500 text-xl"></i>
+                <p class="text-sm">Dedicaremos a tarde para as compras de souvenir no metrô e nos cafés!</p>
+              </div>
+            </div>
+            <div>
+              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 relative group">
+                <img src="https://images.unsplash.com/photo-1563821731-90fa7da17912?auto=format&fit=crop&w=800&q=80" 
+                     alt="Estação de Metrô de Moscou" 
+                     class="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
+                  <p class="text-xs uppercase tracking-widest text-ambercozy-500">Palácios Subterrâneos</p>
+                  <p class="font-serif text-lg font-bold">Metrô Histórico de Moscou</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 4 Content -->
+        <div id="day-content-4" class="day-content transition-all duration-500 opacity-0 translate-y-4 absolute inset-0 pointer-events-none z-0">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs font-bold tracking-widest text-ambercozy-500 uppercase"><i class="fa-solid fa-gift mr-2"></i> Despedida e Lembranças</span>
+              <h3 class="font-serif text-3xl font-bold">Comprinhas + Últimas Fotos + Despedida</h3>
+              <p class="text-stone-300 leading-relaxed">
+                Manhã ideal para capturar os últimos vislumbres da cidade de dia, encontrar aquela Matryoshka perfeita para levar de recordação e saborear uma autêntica sobremesa russa. Hora de dar adeus (ou um "até logo") a essa cidade que com certeza já terá se tornado parte dos nossos melhores cenários de memórias.
+              </p>
+              <div class="flex items-center space-x-3 text-stone-400 bg-white/5 p-4 rounded-lg">
+                <i class="fa-solid fa-heart text-ambercozy-500 text-xl"></i>
+                <p class="text-sm">A bagagem de volta virá carregada de novas lembranças incríveis!</p>
+              </div>
+            </div>
+            <div>
+              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 relative group">
+                <img src="https://images.unsplash.com/photo-1581007871115-f14bc016e0a4?auto=format&fit=crop&w=800&q=80" 
+                     alt="Bonecas Matryoshka" 
+                     class="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
+                  <p class="text-xs uppercase tracking-widest text-ambercozy-500">Lembranças Memoráveis</p>
+                  <p class="font-serif text-lg font-bold">Bonecas Matryoshkas Tradicionais</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Missions Section (The Gamified Part!) -->
+  <section id="missoes" class="py-24 px-6 max-w-5xl mx-auto">
+    <div class="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-imperial-900 to-imperial-800 p-8 text-center text-white relative">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80')] bg-cover opacity-15 mix-blend-overlay"></div>
+        <span class="text-xs tracking-widest uppercase text-ambercozy-500 font-bold">O Checklist da Clarinha</span>
+        <h2 class="font-serif text-4xl font-bold mt-2">Nossas Missões Obrigatórias</h2>
+        <p class="text-stone-300 text-sm mt-2 max-w-md mx-auto">Complete todas as missões ao longo da viagem para receber uma surpresa secreta do seu co-protagonista!</p>
+      </div>
+
+      <div class="p-8 md:p-12 space-y-4">
+        <!-- Progress Bar -->
+        <div class="mb-8">
+          <div class="flex justify-between text-xs font-semibold text-stone-500 uppercase tracking-widest mb-2">
+            <span>Seu Progresso de Aventuras</span>
+            <span id="progress-text">0 de 5 completados</span>
+          </div>
+          <div class="w-full bg-stone-100 rounded-full h-3 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-ambercozy-500 to-imperial-500 h-full w-0 transition-all duration-500 rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Mission Item 1 -->
+        <label class="flex items-center p-4 bg-stone-50 hover:bg-imperial-50 rounded-xl cursor-pointer border border-stone-200 hover:border-imperial-500/30 transition-all group">
+          <input type="checkbox" onchange="updateMissions()" class="mission-checkbox h-6 w-6 rounded border-stone-300 text-imperial-500 focus:ring-imperial-500 transition-colors mr-4" />
+          <div class="flex-grow">
+            <h4 class="font-bold text-stone-800 group-hover:text-imperial-900 transition-colors">Tirar uma foto deslumbrante na Praça Vermelha</h4>
+            <p class="text-xs text-stone-500">Melhor hora: Noite ou início do dia com casaco de inverno.</p>
+          </div>
+          <span class="text-2xl opacity-70 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-camera-retro text-imperial-500"></i></span>
+        </label>
+
+        <!-- Mission Item 2 -->
+        <label class="flex items-center p-4 bg-stone-50 hover:bg-imperial-50 rounded-xl cursor-pointer border border-stone-200 hover:border-imperial-500/30 transition-all group">
+          <input type="checkbox" onchange="updateMissions()" class="mission-checkbox h-6 w-6 rounded border-stone-300 text-imperial-500 focus:ring-imperial-500 transition-colors mr-4" />
+          <div class="flex-grow">
+            <h4 class="font-bold text-stone-800 group-hover:text-imperial-900 transition-colors">Comer comida típica russa (Strogonoff autêntico ou Blinis)</h4>
+            <p class="text-xs text-stone-500">Desafio gastronômico: Experimentar com uma tradicional bebida quente.</p>
+          </div>
+          <span class="text-2xl opacity-70 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-utensils text-imperial-500"></i></span>
+        </label>
+
+        <!-- Mission Item 3 -->
+        <label class="flex items-center p-4 bg-stone-50 hover:bg-imperial-50 rounded-xl cursor-pointer border border-stone-200 hover:border-imperial-500/30 transition-all group">
+          <input type="checkbox" onchange="updateMissions()" class="mission-checkbox h-6 w-6 rounded border-stone-300 text-imperial-500 focus:ring-imperial-500 transition-colors mr-4" />
+          <div class="flex-grow">
+            <h4 class="font-bold text-stone-800 group-hover:text-imperial-900 transition-colors">Comprar uma Matryoshka linda</h4>
+            <p class="text-xs text-stone-500">Para nossa coleção de memórias especiais.</p>
+          </div>
+          <span class="text-2xl opacity-70 group-hover:opacity-100 transition-opacity">🪆</span>
+        </label>
+
+        <!-- Mission Item 4 -->
+        <label class="flex items-center p-4 bg-stone-50 hover:bg-imperial-50 rounded-xl cursor-pointer border border-stone-200 hover:border-imperial-500/30 transition-all group">
+          <input type="checkbox" onchange="updateMissions()" class="mission-checkbox h-6 w-6 rounded border-stone-300 text-imperial-500 focus:ring-imperial-500 transition-colors mr-4" />
+          <div class="flex-grow">
+            <h4 class="font-bold text-stone-800 group-hover:text-imperial-900 transition-colors">Eleger a estação de metrô mais bonita do mundo</h4>
+            <p class="text-xs text-stone-500">Visitando as luxuosas estações Komsomolskaya ou Mayakovskaya.</p>
+          </div>
+          <span class="text-2xl opacity-70 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-train-subway text-imperial-500"></i></span>
+        </label>
+
+        <!-- Mission Item 5 -->
+        <label class="flex items-center p-4 bg-stone-50 hover:bg-imperial-50 rounded-xl cursor-pointer border border-stone-200 hover:border-imperial-500/30 transition-all group">
+          <input type="checkbox" onchange="updateMissions()" class="mission-checkbox h-6 w-6 rounded border-stone-300 text-imperial-500 focus:ring-imperial-500 transition-colors mr-4" />
+          <div class="flex-grow">
+            <h4 class="font-bold text-stone-800 group-hover:text-imperial-900 transition-colors">Tomar o melhor chocolate quente no frio</h4>
+            <p class="text-xs text-stone-500">Sentados em um café clássico admirando o movimento da neve ou das luzes.</p>
+          </div>
+          <span class="text-2xl opacity-70 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-mug-hot text-imperial-500"></i></span>
+        </label>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Section: Russia & Soviet History -->
+  <section id="historia" class="py-24 bg-stone-50 border-y border-stone-200 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-12 gap-12 items-center">
+        <!-- Left: Image Collage -->
+        <div class="md:col-span-5 relative order-last md:order-first">
+          <div class="relative w-full max-w-[340px] mx-auto">
+            <div class="absolute -inset-4 bg-imperial-500/10 rounded-3xl transform rotate-3"></div>
+            <div class="polaroid bg-white p-4 pb-12 rounded-lg border border-stone-200 transform -rotate-2 relative z-10">
+              <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" 
+                   alt="Detalhes Soviéticos em Moscou" 
+                   class="w-full h-64 object-cover filter sepia duration-500 hover:sepia-0" />
+              <p class="font-hand text-3xl text-center text-stone-700 mt-4">Passado e Presente</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="md:col-span-7 space-y-6">
+          <span class="text-xs font-bold tracking-widest text-imperial-500 uppercase"><i class="fa-solid fa-book-open-reader mr-2"></i> Um Pouco de História</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-stone-900 leading-tight">
+            Rússia & O Comunismo
+          </h2>
+          
+          <div class="h-1 w-20 bg-imperial-500 rounded-full my-4"></div>
+
+          <p class="text-stone-600 text-base leading-relaxed">
+            Em <strong>1917</strong> aconteceu a lendária <strong class="text-stone-900">Revolução Russa</strong>. Liderados por Lenin, os revolucionários derrubaram os czares feudais e forjaram a icônica <strong>União Soviética (URSS)</strong>. Durante grande parte do século XX, esta superpotência rivalizou diretamente com os EUA no tenso tabuleiro global da <strong>Guerra Fria</strong>.
+          </p>
+
+          <p class="text-stone-600 text-base leading-relaxed">
+            Hoje, Moscou é uma impressionante fusão viva desse passado soviético com a velocidade da modernidade. Caminhar por suas ruas significa ver prédios monumentais ao lado de arranha-céus futuristas, foices e martelos imortalizados no mármore e igrejas ortodoxas impecavelmente coloridas que parecem de mentira.
+          </p>
+
+          <div class="bg-ambercozy-100 border-l-4 border-ambercozy-500 p-4 rounded-r-lg">
+            <h4 class="font-serif font-bold text-ambercozy-900">Spoiler do Filme que vamos viver:</h4>
+            <p class="text-xs text-ambercozy-900 mt-1">Barcelona será o lindo começo da nossa história... Mas Moscou será a memória inesquecível do nosso inverno.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sweet Outro / Footer Section -->
+  <footer class="py-16 bg-stone-900 text-stone-400 text-center relative overflow-hidden border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-6 relative z-10 flex flex-col items-center">
+      <div class="text-3xl text-ambercozy-500 mb-4 animate-bounce"><i class="fa-solid fa-heart"></i></div>
+      <h3 class="font-serif text-3xl font-bold text-white mb-2">Pronta para embarcar?</h3>
+      <p class="text-stone-300 text-sm max-w-sm mb-6">Deixe de lado as obrigações corporativas. Essa revista é o convite oficial para nossa fuga perfeita.</p>
+      
+      <!-- Mini Travel Quote Cards -->
+      <div class="flex space-x-4 mb-8">
+        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-stone-300"><i class="fa-solid fa-camera mr-1"></i> +1000 Fotos</span>
+        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-stone-300"><i class="fa-solid fa-mug-hot mr-1"></i> Clima Perfeito</span>
+        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-stone-300"><i class="fa-solid fa-route mr-1"></i> 4 Dias de Magia</span>
+      </div>
+
+      <div class="h-px w-full bg-white/10 my-6"></div>
+      <p class="text-xs text-stone-500 tracking-wider">Feito com carinho para a melhor companheira de viagens do mundo.</p>
+    </div>
+  </footer>
+
+  <!-- Customized Modal for Mission Complete Celebration -->
+  <div id="congrats-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+    <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center border border-stone-200 shadow-2xl relative transform scale-95 transition-transform duration-300">
+      <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 bg-ambercozy-500 text-white rounded-full flex items-center justify-center text-4xl shadow-xl border-4 border-white">
+        🪆
+      </div>
+      <div class="mt-8 space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-stone-900">Missões Completadas!</h3>
+        <p class="text-stone-600 text-sm">Parabéns, Clarinha! Você concluiu com sucesso todas as aventuras obrigatórias de Moscou e se tornou oficialmente a rainha deste conto de fadas rústico.</p>
+        <button onclick="closeModal()" class="w-full bg-gradient-to-r from-ambercozy-500 to-imperial-500 text-white font-bold py-3 rounded-full shadow-lg hover:shadow-imperial-500/20 transition-all duration-300">
+          Obter meu Abraço de Vitória
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching logic for the day-by-day roadmap
+    function switchDay(dayNum) {
+      // Deactivate all day-tabs
+      const tabs = document.querySelectorAll('.day-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-ambercozy-500', 'text-stone-900', 'border-transparent', 'shadow-lg', 'shadow-ambercozy-500/20');
+        tab.classList.add('hover:border-ambercozy-500', 'text-stone-300');
+      });
+
+      // Activate clicked day-tab
+      const activeTab = document.getElementById(`tab-${dayNum}`);
+      activeTab.classList.remove('hover:border-ambercozy-500', 'text-stone-300');
+      activeTab.classList.add('bg-ambercozy-500', 'text-stone-900', 'border-transparent', 'shadow-lg', 'shadow-ambercozy-500/20');
+
+      // Hide all day contents (opacity transition)
+      const contents = document.querySelectorAll('.day-content');
+      contents.forEach(content => {
+        content.classList.add('opacity-0', 'translate-y-4', 'absolute', 'pointer-events-none', 'z-0');
+        content.classList.remove('opacity-100', 'translate-y-0', 'relative', 'z-10');
+      });
+
+      // Show selected day content
+      const activeContent = document.getElementById(`day-content-${dayNum}`);
+      activeContent.classList.remove('opacity-0', 'translate-y-4', 'absolute', 'pointer-events-none', 'z-0');
+      activeContent.classList.add('opacity-100', 'translate-y-0', 'relative', 'z-10');
+    }
+
+    // Dynamic completion bar and gamification setup
+    function updateMissions() {
+      const checkboxes = document.querySelectorAll('.mission-checkbox');
+      const total = checkboxes.length;
+      let checkedCount = 0;
+
+      checkboxes.forEach(box => {
+        if (box.checked) {
+          checkedCount++;
+          box.parentElement.classList.add('bg-imperial-50/50', 'border-imperial-500');
+        } else {
+          box.parentElement.classList.remove('bg-imperial-50/50', 'border-imperial-500');
+        }
+      });
+
+      // Update bar styling and count text
+      const progressPercent = (checkedCount / total) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('progress-text').innerText = `${checkedCount} de ${total} completados`;
+
+      // Trigger confetti and modal if all checked
+      if (checkedCount === total) {
+        confetti({
+          particleCount: 150,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#9b1c1c', '#d9a74a', '#faf6f0']
+        });
+        showModal();
+      }
+    }
+
+    // Modal Control Functions
+    function showModal() {
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.add('opacity-100');
+        modal.querySelector('.transform').classList.remove('scale-95');
+        modal.querySelector('.transform').classList.add('scale-100');
+      }, 50);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.remove('opacity-100');
+      modal.querySelector('.transform').classList.add('scale-95');
+      modal.querySelector('.transform').classList.remove('scale-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+  </script>
+</body>
+</html>
